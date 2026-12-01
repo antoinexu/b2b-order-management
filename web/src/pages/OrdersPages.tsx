@@ -55,7 +55,7 @@ export function OrdersPage() {
     <>
       <PageHeader
         title="Orders"
-        description="Confirmed purchases and their fulfilment status."
+        description="Confirmed purchases and their fulfillment status."
         actions={can('orders:write') && <Link to="/orders/new" className={buttonVariants()}><Plus /> New order</Link>}
       />
       <StatusFilter statuses={ORDER_STATUSES} value={status} onChange={(s) => setFilter({ status: s })} />

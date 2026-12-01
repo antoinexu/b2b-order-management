@@ -11,16 +11,20 @@ npm run dev                      # http://localhost:5173
 ## How it talks to the API
 
 - `src/api/schema.d.ts` is generated from `../docs/openapi.json` (`npm run gen:api`); never edit it by hand.
-- `src/api/client.ts` creates a typed client for each session. Requests use the token belonging to the rendered account; requests and responses from superseded sessions are discarded.
-- Account changes synchronize across tabs, abort old requests, and reset the page, forms and query cache. An old `401` cannot sign out a newly logged-in account.
+- `src/api/client.ts` creates a typed client for each session. Requests use the token belonging to the rendered account;
+  requests and responses from superseded sessions are discarded.
+- Account changes synchronize across tabs, abort old requests, and reset the page, forms and query cache. An old `401`
+  cannot sign out a newly logged-in account.
 - If the current-account lookup fails, the page offers retry and sign-out instead of staying on a loading skeleton.
 - In development, Vite proxies `/api` to `http://localhost:3000`. For production builds set `VITE_API_URL`
   (see `.env.example`) and allow the web origin in the API's `CORS_ORIGIN`.
 
 ## Editing documents
 
-- Customer and product pickers search through the API and offer **Load more** for additional pages. Existing selections are loaded by ID, including records outside the first page.
-- Money inputs and calculated totals use the API's limit of `2147483647` cents. Quantities must be whole numbers between `1` and `1000000`; invalid values show errors and disable saving.
+- Customer and product pickers search through the API and offer **Load more** for additional pages. Existing selections
+  are loaded by ID, including records outside the first page.
+- Money inputs and calculated totals use the API's limit of `2147483647` cents. Quantities must be whole numbers between
+  `1` and `1000000`; invalid values show errors and disable saving.
 - Editing a quote preserves its currency in the preview and saved document.
 - Customer and product lists automatically return to a valid page after deletion.
 

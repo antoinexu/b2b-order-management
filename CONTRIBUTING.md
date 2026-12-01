@@ -10,7 +10,7 @@ all welcome.
 - **Features:** open a feature request before writing a large change, so we can agree on the approach. Small fixes
   can go straight to a pull request.
 - **Security issues:** do not open a public issue. Follow [SECURITY.md](SECURITY.md).
-- New to the project? Look for issues labelled
+- New to the project? Look for issues labeled
   [`good first issue`](https://github.com/antoinexu/b2b-order-management/labels/good%20first%20issue).
 
 ## Development setup
@@ -59,7 +59,7 @@ Concurrency tests run only when `TEST_DATABASE_URL` points at an empty PostgreSQ
 - **Tenancy and permissions:** every query must be scoped to the authenticated user's organization, and every new
   action needs a permission in `src/lib/permissions.ts`. Add tests that prove cross-tenant access returns `404` and
   that roles without the permission get `403`.
-- **Tests:** add or update tests for every behaviour change. Bug fixes should include a test that fails without the fix.
+- **Tests:** add or update tests for every behavior change. Bug fixes should include a test that fails without the fix.
 - **Design decisions:** if a change involves a real trade-off, add a short entry to
   [docs/design-decisions.md](docs/design-decisions.md).
 - **Changelog:** add a line under `Unreleased` in [CHANGELOG.md](CHANGELOG.md) for user-visible changes.

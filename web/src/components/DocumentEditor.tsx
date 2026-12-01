@@ -193,7 +193,7 @@ export function DocumentEditor({ kind, initial, submitLabel, isSubmitting, error
           {maxDiscountBps !== null && (
             <p className="text-sm text-muted-foreground">
               You can give up to {Number((maxDiscountBps / 100).toFixed(2))}% off catalog prices, counting both price changes and discounts.
-              Lines must come from the catalog. Ask a manager or admin for custom lines or anything beyond that.
+              Lines must come from the catalog. Ask a manager or admin for custom lines or a bigger discount.
             </p>
           )}
           <div className="hidden grid-cols-[minmax(0,2.2fr)_minmax(0,2fr)_5rem_7rem_5.5rem_7rem_2rem] gap-2 px-1 text-xs font-medium text-muted-foreground lg:grid">

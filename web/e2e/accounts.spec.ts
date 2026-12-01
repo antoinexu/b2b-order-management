@@ -52,7 +52,7 @@ test('an admin invites a teammate, who accepts by email and signs in', async ({ 
   await expect(invitee.getByLabel('Your name')).toHaveValue('Riley Teammate');
   await invitee.getByLabel('New password').fill('Riley-pass-123');
   await invitee.getByLabel('Confirm password').fill('Riley-pass-12');
-  await expect(invitee.getByText("Passwords don't match.")).toBeVisible();
+  await expect(invitee.getByText("Passwords don't match")).toBeVisible();
   await expect(invitee.getByRole('button', { name: 'Join Invites Inc' })).toBeDisabled();
   await invitee.getByLabel('Confirm password').fill('Riley-pass-123');
   await invitee.getByRole('button', { name: 'Join Invites Inc' }).click();

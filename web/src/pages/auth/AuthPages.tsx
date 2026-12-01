@@ -172,7 +172,7 @@ function NewPasswordFields({ password, confirm, onPassword, onConfirm }: {
       <div className="grid gap-1.5">
         <Field id="confirm-password" label="Confirm password" type="password" autoComplete="new-password" minLength={8} maxLength={128}
           value={confirm} aria-invalid={mismatch} onChange={(e) => onConfirm(e.target.value)} />
-        {mismatch && <p className="text-xs text-destructive">Passwords don't match.</p>}
+        {mismatch && <p className="text-xs text-destructive">Passwords don't match</p>}
       </div>
     </>
   );

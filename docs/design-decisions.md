@@ -1,8 +1,8 @@
 # Design decisions
 
-The README's [Design decisions](../README.md#design-decisions) section says *what* the system does. This document
-records *why*: the problem behind each decision, the alternatives that were considered, and the costs that were
-accepted. Each entry is short enough to explain in a couple of minutes.
+The README's [Design decisions](../README.md#design-decisions) section lists these decisions in one line each. This
+document records *why*: the problem behind each decision, the alternatives that were considered, and the costs that
+were accepted. Each entry is short enough to explain in a couple of minutes.
 
 ## 1. Tenant isolation in the application layer
 
@@ -56,7 +56,7 @@ The product reference is kept only for linking.
 becomes a temporal query, and a bug in it silently changes signed documents.
 
 **Trade-off.** Data is duplicated on purpose. The discount limit (see 7) still needs the catalog price, so it is
-re-checked whenever a line, the customer or the currency changes.
+rechecked whenever a line, the customer or the currency changes.
 
 ## 4. Explicit state machines with row locks
 
@@ -65,7 +65,7 @@ or two people convert it simultaneously.
 
 **Decision.** Order transitions are declared as a table (`ORDER_TRANSITIONS` in `src/modules/orders.ts`). Quotes
 have only a few fixed moves, so each quote handler checks its required status with `requireStatus` instead. Either
-way, each transition runs in a transaction that first takes the row with `SELECT … FOR UPDATE`, re-checks the
+way, each transition runs in a transaction that first takes the row with `SELECT … FOR UPDATE`, rechecks the
 current status, then writes the new status and a history row. Invalid moves return
 `409 INVALID_STATE`. Converting a quote is limited to once per quote, and the database enforces this as well.
 
@@ -128,7 +128,7 @@ both the TypeScript function and the SQL filter, and tests keep the two in agree
 **Decision.** Users without the `pricing:override` permission may take at most `max_discount_bps` (20% by
 default) off the catalog price. Price cuts and discounts count together, so lowering the unit price is not a way
 around the limit. Sales reps may only use catalog lines and the organization's base currency, because a custom
-line or a foreign currency has no catalog price to measure against. A manager-approved price is re-checked if the
+line or a foreign currency has no catalog price to measure against. A manager-approved price is rechecked if the
 quote later moves to another customer or currency.
 
 **Alternative.** Approval workflows, where a rep requests a bigger discount and a manager approves it. This is
@@ -204,7 +204,7 @@ the generated types are out of date.
 
 ## 11. Tests on PGlite, races on real Postgres
 
-**Context.** Mocked repositories don't catch real constraint, enum or transaction behaviour, but requiring Docker
+**Context.** Mocked repositories don't catch real constraint, enum or transaction behavior, but requiring Docker
 for every test run slows everyone down.
 
 **Decision.** Integration tests run the real migrations on PGlite, an in-process Postgres engine, so `npm test`

@@ -154,7 +154,7 @@ describe('orders', () => {
     expect(order).toMatchObject({ status: 'pending', quoteId: null, subtotalCents: 9_800, taxCents: 490, totalCents: 10_290 });
   });
 
-  it('walks the fulfilment lifecycle and records history', async () => {
+  it('walks the fulfillment lifecycle and records history', async () => {
     const order = await directOrder();
     await admin.as('post', `/orders/${order.id}/status`).send({ status: 'confirmed' }).expect(200);
     await admin.as('post', `/orders/${order.id}/status`).send({ status: 'shipped', note: 'UPS 1Z999' }).expect(200);

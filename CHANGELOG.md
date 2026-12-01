@@ -25,7 +25,7 @@ First public release.
 - Quote PDF download with multi-page layout and status watermarks.
 - Emailing quotes to customers with online acceptance or rejection, durable and idempotent delivery records, and
   `410 QUOTE_CHANGED` for outdated links.
-- Orders created directly or converted from accepted quotes, with a fulfilment lifecycle and status history.
+- Orders created directly or converted from accepted quotes, with a fulfillment lifecycle and status history.
 - Integer money math (cents and basis points) with range checks, and row locking for concurrent status changes.
 - OpenAPI 3 contract generated from the Zod validation schemas, with Swagger UI.
 - React web app with typed API client generated from the contract and a role-aware UI.

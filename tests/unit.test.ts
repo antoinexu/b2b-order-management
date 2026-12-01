@@ -39,7 +39,7 @@ describe('permissions', () => {
     expect(hasPermission('manager', 'users:write')).toBe(false);
   });
 
-  it('lets sales create quotes and orders but not change pricing or fulfilment', () => {
+  it('lets sales create quotes and orders but not change pricing or fulfillment', () => {
     expect(hasPermission('sales', 'quotes:write')).toBe(true);
     expect(hasPermission('sales', 'orders:write')).toBe(true);
     expect(hasPermission('sales', 'products:write')).toBe(false);

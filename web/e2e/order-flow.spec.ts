@@ -14,7 +14,7 @@ async function choose(page: Page, combobox: string, option: string | RegExp) {
   await page.getByRole('option', { name: option }).click();
 }
 
-test('sales quotes a customer, converts it, and a manager fulfils the order', async ({ page }) => {
+test('sales quotes a customer, converts it, and a manager fulfills the order', async ({ page }) => {
   // --- Sales builds a quote from catalog lines ---
   await loginAs(page, 'sales');
   await nav(page, 'Quotes').click();
@@ -66,7 +66,7 @@ test('sales quotes a customer, converts it, and a manager fulfils the order', as
   await expect(page.getByText('PO-E2E-1')).toBeVisible();
   await expect(page.getByText('$352.00')).toBeVisible();
   const orderUrl = page.url();
-  // Sales can place orders but not move them through fulfilment.
+  // Sales can place orders but not move them through fulfillment.
   await expect(page.getByRole('heading', { name: 'Update status' })).toHaveCount(0);
 
   // The quote remembers it was converted (convert button gone once it's an order).
@@ -74,7 +74,7 @@ test('sales quotes a customer, converts it, and a manager fulfils the order', as
   await expect(page.getByRole('heading', { name: new RegExp(quoteNumber) })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Convert to order' })).toBeVisible(); // still accepted; a second convert would be rejected by the API
 
-  // --- Manager fulfils the order ---
+  // --- Manager fulfills the order ---
   await page.getByRole('button', { name: 'Sign out' }).click();
   await loginAs(page, 'manager');
   await page.goto(orderUrl);

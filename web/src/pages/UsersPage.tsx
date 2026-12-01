@@ -20,7 +20,7 @@ import { capitalize, formatBps, formatDate, formatMoney, parsePercentToBps, SUPP
 
 const ROLE_DESCRIPTIONS: Record<UserRole, string> = {
   admin: 'Full access, including team management',
-  manager: 'Catalog, pricing and order fulfilment',
+  manager: 'Catalog, pricing and order fulfillment',
   sales: 'Customers, quotes and orders',
   viewer: 'Read-only access',
 };
@@ -219,7 +219,7 @@ function OrganizationSettings() {
           </FormField>
           <FormField id="org-max-discount" label="Sales discount limit (%)"
             error={maxDiscountBps === null ? 'Enter a percentage between 0 and 100' : null}
-            hint={`Most a sales rep can take off catalog prices (now ${formatBps(org.maxDiscountBps)}). Managers and admins aren't limited.`}>
+            hint={`The most a sales rep can take off catalog prices (currently ${formatBps(org.maxDiscountBps)}). Managers and admins have no limit.`}>
             <Input id="org-max-discount" inputMode="decimal" required disabled={!canWrite} value={form.maxDiscount}
               aria-invalid={maxDiscountBps === null} onChange={(e) => setForm({ ...form, maxDiscount: e.target.value })} />
           </FormField>

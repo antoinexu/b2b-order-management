@@ -25,7 +25,7 @@ const READ_ALL: Permission[] = ['customers:read', 'products:read', 'quotes:read'
 /**
  * Role-based access control matrix.
  * - admin:   full access, including user management and organization settings
- * - manager: runs the business (pricing, catalog, order fulfilment), cannot manage users or settings
+ * - manager: runs the business (pricing, catalog, order fulfillment), cannot manage users or settings
  * - sales:   manages customers, builds quotes, places orders, within the organization's discount limit
  * - viewer:  read-only access to business data
  */

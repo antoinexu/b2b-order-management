@@ -159,7 +159,7 @@ const HISTORY_LABELS: Record<QuoteStatus, string> = {
   sent: 'Marked as sent',
   accepted: 'Marked as accepted',
   rejected: 'Marked as rejected',
-  expired: 'Expired at acceptance',
+  expired: 'Expired when acceptance was attempted',
 };
 const CUSTOMER_LABELS: Partial<Record<QuoteStatus, string>> = {
   accepted: 'Accepted by the customer online',

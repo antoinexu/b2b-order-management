@@ -9,14 +9,14 @@ nationality, personal appearance, race, religion, or sexual identity and orienta
 
 ## Our standards
 
-Examples of behaviour that contributes to a positive environment:
+Examples of behavior that contributes to a positive environment:
 
 - being respectful of differing opinions, viewpoints and experiences
 - giving and gracefully accepting constructive feedback
 - taking responsibility for our mistakes and learning from them
 - focusing on what is best for the community
 
-Examples of unacceptable behaviour:
+Examples of unacceptable behavior:
 
 - sexualized language or imagery, and unwelcome sexual attention or advances
 - trolling, insulting or derogatory comments, and personal or political attacks
@@ -31,12 +31,12 @@ officially represents the project in public spaces.
 
 ## Enforcement
 
-Report unacceptable behaviour privately to the project maintainer through the contact details on the maintainer's
+Report unacceptable behavior privately to the project maintainer through the contact details on the maintainer's
 [GitHub profile](https://github.com/antoinexu). All reports will be reviewed promptly and fairly, and the reporter's
 privacy will be respected.
 
 Maintainers may remove, edit or reject comments, commits, code, issues and other contributions that do not follow
-this Code of Conduct, and may warn, temporarily ban or permanently ban anyone whose behaviour they consider
+this Code of Conduct, and may warn, temporarily ban or permanently ban anyone whose behavior they consider
 inappropriate, threatening, offensive or harmful.
 
 ## Attribution

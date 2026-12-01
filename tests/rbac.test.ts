@@ -31,7 +31,7 @@ describe('role-based access control', () => {
     await viewer.as('post', '/quotes').send({}).expect(403);
   });
 
-  it('lets sales manage customers but not the catalog, deletions or fulfilment', async () => {
+  it('lets sales manage customers but not the catalog, deletions or fulfillment', async () => {
     await sales.as('post', '/customers').send({ companyName: 'Sales Lead' }).expect(201);
     await sales.as('post', '/products').send({ sku: 'X', name: 'X', unitPriceCents: 1 }).expect(403);
     await sales.as('delete', `/customers/${customerId}`).expect(403);
