@@ -101,11 +101,11 @@ export function UsersPage() {
                         <div className="flex justify-end gap-1">
                           {u.status === 'invited' && (
                             <Button variant="ghost" size="sm" disabled={resend.isPending} aria-label={`Resend invitation to ${u.email}`}
-                              onClick={() => resend.mutate(u)}>Resend invite</Button>
+                              onClick={() => resend.mutate(u)}>Resend invitation</Button>
                           )}
                           {!isSelf && (u.status === 'invited' ? (
                             <ConfirmDialog
-                              trigger={<Button variant="ghost" size="sm" aria-label={`Cancel invitation for ${u.email}`}>Cancel invite</Button>}
+                              trigger={<Button variant="ghost" size="sm" aria-label={`Cancel invitation for ${u.email}`}>Cancel invitation</Button>}
                               title={`Cancel the invitation for ${u.email}?`}
                               description="Their invitation link stops working right away."
                               confirmLabel="Cancel invitation"
