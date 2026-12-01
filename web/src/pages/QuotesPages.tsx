@@ -163,7 +163,7 @@ const HISTORY_LABELS: Record<QuoteStatus, string> = {
 };
 const CUSTOMER_LABELS: Partial<Record<QuoteStatus, string>> = {
   accepted: 'Accepted by the customer online',
-  rejected: 'Declined by the customer online',
+  rejected: 'Rejected by the customer online',
   expired: 'Expired when the customer tried to respond',
 };
 
