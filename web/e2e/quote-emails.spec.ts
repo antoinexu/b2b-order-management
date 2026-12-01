@@ -102,7 +102,7 @@ test('a customer can decline with a reason', async ({ page, browser, request }) 
   await expect(customer.getByText('"Found a closer supplier"')).toBeVisible();
 
   await openAs(page, sales.token, `/quotes/${quote.id}`);
-  await expect(page.getByText('Declined by the customer online')).toBeVisible();
+  await expect(page.getByText('Rejected by the customer online')).toBeVisible();
   await expect(page.getByText('Found a closer supplier')).toBeVisible();
 });
 
